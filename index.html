@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>fsociety // The Unbound Academy — Offensive Security Curriculum</title>
+<meta name="description" content="50 modules · 150+ lessons · 150+ labs. Out-of-human-limits offensive security: exploit dev, AD, cloud, container, IoT, firmware, persistence." />
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+<aside id="sidebar">
+  <div class="brand">
+    <div class="logo">fs</div>
+    <div>
+      <h1>UNBOUND_ACADEMY</h1>
+      <p>// 50 modules · 150 lessons · 150 labs</p>
+    </div>
+  </div>
+  <div class="search-wrap"><input id="search" type="search" placeholder="grep modules..." autocomplete="off" /></div>
+  <nav id="moduleList"></nav>
+  <footer>
+    <p class="status">connection: secure tunnel</p>
+    <p>build: static · offline-ready</p>
+    <p>"hello, friend." — e.a.</p>
+  </footer>
+</aside>
+
+<button id="menuToggle" aria-label="Toggle menu">▤</button>
+
+<main id="content">
+  <div id="home" class="view">
+    <div class="term-prompt">root@fsociety:~# <b>./unbound_academy --init</b><span class="blink"></span></div>
+    <header class="hero">
+      <h1>HELLO, FRIEND.</h1>
+      <p>An offensive security curriculum engineered to push past conventional limits. <strong>50 advanced modules</strong> · <strong>150+ lessons</strong> · <strong>150+ hands-on labs</strong> covering exploit development, memory corruption, shellcode, Active Directory abuse, cloud (AWS/Azure/GCP), containers (Docker/K8s), IoT, firmware reversing, and advanced persistence. No abstractions. No filler. Just signal.</p>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="loadModule(window._modules[0].id)">[ ENTER ] start module 01</button>
+        <button class="btn" onclick="document.getElementById('search').focus()">[ / ] search</button>
+      </div>
+    </header>
+    <section class="stats">
+      <div class="stat"><b id="statMods">0</b><span>modules loaded</span></div>
+      <div class="stat"><b id="statLessons">0</b><span>lessons</span></div>
+      <div class="stat"><b id="statLabs">0</b><span>labs</span></div>
+    </section>
+    <div class="term-prompt" style="margin-top:30px">root@fsociety:~# <b>ls ./modules/</b></div>
+    <section class="grid" id="moduleGrid"></section>
+  </div>
+
+  <div id="moduleView" class="view hidden"></div>
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
